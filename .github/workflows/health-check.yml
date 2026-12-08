@@ -12,7 +12,7 @@ jobs:
       - name: Check the deployed service URL
         uses: jtalk/url-health-check-action@v5
         with:
-          url: https://ci-cd-practice-dxzq.onrender.com
+          url: https://ci-cd-practice-dxzqa.onrender.com
           follow-redirect: false 
           max-attempts: 2 
           retry-delay: 5s 
