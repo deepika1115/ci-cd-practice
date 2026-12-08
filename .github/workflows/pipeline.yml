@@ -61,11 +61,11 @@ jobs:
             **Author:** ${{ github.event.head_commit.author.name }}
 
   notify_failure:
-    needs: [deploy]
+    needs: [build_and_test, deploy]
+    if: ${{ always() && (needs.build_and_test.result == 'failure' || needs.deploy.result == 'failure') }}
     runs-on: ubuntu-latest
     steps:
       - name: Notify build failure
-        if: ${{ failure() }}
         uses: sarisia/actions-status-discord@v1
         with:
           webhook: ${{ secrets.DISCORD_WEBHOOK }}
